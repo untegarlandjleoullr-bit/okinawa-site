@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沖繩 5 天 4 夜 7大2小 家族自駕包棟深度攻略 (v2.9)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    a.map-link {
+      color: #0284c7;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      transition: color 0.2s ease;
+    }
+    a.map-link:hover {
+      color: #0369a1;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: white !important; color: black !important; }
+      .print-shadow-none { box-shadow: none !important; }
+      .print-border { border: 1px solid #e2e8f0 !important; }
+      .page-break { page-break-after: always; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- 頂部固定導覽列 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-sky-200">
+          沖
+        </div>
+        <div>
+          <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">沖繩家族自駕攻略</h1>
+          <p class="text-xs text-slate-500">7大2小 ‧ v2.9 全地點 Google Maps 導航 100% 覆蓋版</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center space-x-2">
+        <button onclick="window.print()" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition">
+          <i data-lucide="printer" class="w-4 h-4 mr-1.5"></i>
+          列印/存為PDF
+        </button>
+        <a href="#itinerary" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-xs sm:text-sm font-medium transition shadow-sm">
+          <i data-lucide="calendar" class="w-4 h-4 mr-1.5"></i>
+          查看行程
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- 企劃書頂部總覽 Banner -->
+    <section class="bg-gradient-to-br from-sky-600 via-sky-500 to-teal-500 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-sky-100 relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+        <i data-lucide="map-pin" class="w-80 h-80"></i>
+      </div>
+
+      <div class="relative z-10 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="bg-white/20 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/30">企劃版本 v2.9</span>
+          <span class="bg-amber-400 text-amber-950 text-xs font-bold px-3 py-1 rounded-full shadow-sm">100% 景點、餐廳、住宿地圖導航超連結</span>
+          <span class="bg-emerald-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full shadow-sm">T0 / T1 全美食資料庫可點擊</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-snug">
+          沖繩 5 天 4 夜家族自駕包棟深度攻略
+        </h2>
+
+        <!-- Key Meta Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div class="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20">
+            <div class="text-xs text-sky-100 flex items-center mb-1"><i data-lucide="calendar" class="w-3.5 h-3.5 mr-1"></i> 旅遊日期</div>
+            <div class="font-bold text-sm sm:text-base">2026/08/25 - 08/29</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20">
+            <div class="text-xs text-sky-100 flex items-center mb-1"><i data-lucide="users" class="w-3.5 h-3.5 mr-1"></i> 成員組合</div>
+            <div class="font-bold text-sm sm:text-base">7 大 2 小 (共 9 位佔床)</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20">
+            <div class="text-xs text-sky-100 flex items-center mb-1"><i data-lucide="car" class="w-3.5 h-3.5 mr-1"></i> 租車時間</div>
+            <div class="font-bold text-xs sm:text-sm">08/26 16:00 - 08/29 17:00</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-xl p-3 border border-white/20">
+            <div class="text-xs text-sky-100 flex items-center mb-1"><i data-lucide="home" class="w-3.5 h-3.5 mr-1"></i> 住宿地點</div>
+            <div class="font-bold text-xs sm:text-sm">那霸西町1晚 + UZA Kunjun 3晚</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 專屬模組：T0 頂級優先餐廳導航卡片 -->
+    <section class="bg-gradient-to-r from-amber-500 via-rose-500 to-red-500 text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+      <div class="flex items-center space-x-2 mb-4">
+        <div class="p-2 bg-white/20 text-white rounded-lg backdrop-blur-md">
+          <i data-lucide="crown" class="w-6 h-6 text-amber-200"></i>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black">T0 頂級優先餐廳陣容（點擊開啟地圖導航）</h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 space-y-2">
+          <a href="https://www.google.com/maps/search/沖繩とんかつ小やじ" target="_blank" rel="noopener" class="font-bold text-amber-200 text-base flex items-center hover:underline">
+            🥩 沖繩とんかつ小やじ <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1.5"></i>
+          </a>
+          <p class="text-amber-50 leading-relaxed"><b>【Day 2 取車前午餐】：</b>那霸最強極上阿古豬炸豬排，金黃酥脆爆汁，美味天花板。</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 space-y-2">
+          <a href="https://www.google.com/maps/search/Egg+me+time" target="_blank" rel="noopener" class="font-bold text-amber-200 text-base flex items-center hover:underline">
+            🍳 Egg me time 蛋包飯 <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1.5"></i>
+          </a>
+          <p class="text-amber-50 leading-relaxed"><b>【Day 5 離境前午餐】：</b>神級流心歐姆蛋包飯，濃郁牛肉醬汁，離境前必吃。</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 space-y-2">
+          <a href="https://www.google.com/maps/search/HUUs+coffee+Okinawa" target="_blank" rel="noopener" class="font-bold text-amber-200 text-base flex items-center hover:underline">
+            ☕ HUU's coffee <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1.5"></i>
+          </a>
+          <p class="text-amber-50 leading-relaxed"><b>【Day 1 質感夜逛/咖啡】：</b>國際通 3 層樓文青咖啡綠洲，主打阿古豬排三明治與抹茶。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 一、 航班資訊與租車平台詳細對核 -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 航班核對卡片 -->
+      <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <div class="p-2 bg-sky-100 text-sky-600 rounded-lg">
+              <i data-lucide="plane" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">一、 航班資訊核對</h3>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 font-medium">
+                  <th class="pb-2">航段</th>
+                  <th class="pb-2">航班號</th>
+                  <th class="pb-2">起飛 ➔ 降落</th>
+                  <th class="pb-2">說明與機型</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-3 font-semibold text-sky-600 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-sky-500 mr-2"></span>去程 (08/25)
+                  </td>
+                  <td class="py-3 font-mono font-bold">華航 CI312</td>
+                  <td class="py-3 font-medium">15:20 (RMQ) ➔ 18:00 (<a href="https://www.google.com/maps/search/那霸機場" target="_blank" class="map-link">OKA 機場</a>)</td>
+                  <td class="py-3 text-slate-500">飛行 1h40m，A321NEO</td>
+                </tr>
+                <tr>
+                  <td class="py-3 font-semibold text-teal-600 flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-teal-500 mr-2"></span>回程 (08/29)
+                  </td>
+                  <td class="py-3 font-mono font-bold">華航 CI313</td>
+                  <td class="py-3 font-medium">19:00 (<a href="https://www.google.com/maps/search/那霸機場" target="_blank" class="map-link">OKA 機場</a>) ➔ 19:30 (RMQ)</td>
+                  <td class="py-3 text-slate-500">飛行 1h30m，A321NEO</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 bg-amber-50 rounded-xl border border-amber-200 flex items-start space-x-2 text-xs text-amber-800">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+          <span>清泉崗機場 (RMQ) 出發，請務必提前 2.5 小時抵達報到。Day 1 抵達那霸後搭乘計程車至西町住宿。</span>
+        </div>
+      </div>
+
+      <!-- 租車平台細節卡片 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center space-x-2 mb-3">
+            <div class="p-2 bg-indigo-100 text-indigo-600 rounded-lg">
+              <i data-lucide="car" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">自駕與租車訂單資訊</h3>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-3 bg-indigo-50/70 rounded-xl border border-indigo-100">
+              <div class="font-bold text-indigo-950 mb-1">租車平台與營業所</div>
+              <a href="https://carrental.jpn.com/okinawa-cn/" target="_blank" class="text-sky-600 underline font-mono text-xs flex items-center">
+                沖繩租車網 carrental.jpn.com <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </div>
+
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-800 mb-1">租用時間 (73 小時)</div>
+              <p class="text-slate-700 font-mono"><b>取車：</b>08/26 16:00</p>
+              <p class="text-slate-700 font-mono"><b>還車：</b>08/29 17:00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 text-xs text-slate-500 flex items-center">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500 mr-1"></i> 自駕 2 台 5 人座休旅車，含兒童座椅。
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、 住宿安排與地點 -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <div class="p-2 bg-emerald-100 text-emerald-600 rounded-lg">
+            <i data-lucide="building" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">二、 兩大包棟住宿確認（點擊地圖導航）</h3>
+        </div>
+        <span class="text-xs text-slate-500">預算：NT$ 450 - 1,000 / 人 / 晚</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- 第1晚 那霸西町 -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border-2 border-sky-500 space-y-4 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-sky-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl shadow-sm">
+            已確認住宿 (08/25 - 08/26)
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-sky-100 text-sky-800 text-xs font-bold px-2.5 py-1 rounded-md">Day 1 那霸西町過渡包棟</span>
+            </div>
+            <h4 class="text-lg font-bold text-slate-900 mb-1">
+              <a href="https://maps.app.goo.gl/96xZLpzuteXuabS1A?g_st=il" target="_blank" class="hover:underline flex items-center text-sky-900">
+                那霸市西町包棟公寓/民宿 <i data-lucide="external-link" class="w-4 h-4 ml-1.5"></i>
+              </a>
+            </h4>
+            <p class="text-xs text-slate-500 mb-3">Villa Coast Nishimachi 區域 ‧ 鄰近波上宮與那霸港</p>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              位於那霸市西町，離機場約 10 分鐘車程。隔天早上可直接步行或 3 分鐘車程直達波上宮參拜踏浪！
+            </p>
+
+            <div class="border-t border-slate-100 pt-3 space-y-2">
+              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">周邊亮點</div>
+              <div class="text-xs text-slate-700 flex justify-between items-center">
+                <span>景點：<a href="https://www.google.com/maps/search/波上宮" target="_blank" class="map-link">波上宮</a> / <a href="https://www.google.com/maps/search/波之上海灘" target="_blank" class="map-link">波之上海灘</a></span>
+                <span class="text-slate-400">步行 5 分鐘 / 車程 3 分鐘</span>
+              </div>
+              <div class="text-xs text-slate-700 flex justify-between items-center">
+                <span>美食：<a href="https://www.google.com/maps/search/琉球おばんざい+いつかや" target="_blank" class="map-link">琉球御膳 いつかや</a> / <a href="https://www.google.com/maps/search/HUUs+coffee+Okinawa" target="_blank" class="map-link">HUU's Coffee</a></span>
+                <span class="text-slate-400">車程 8 分鐘</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="https://maps.app.goo.gl/96xZLpzuteXuabS1A?g_st=il" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-medium transition shadow-sm">
+              查看 Google 地圖導航位置 <i data-lucide="map-pin" class="w-3.5 h-3.5 ml-1.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 第2-4晚 UZA Kunjun -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border-2 border-emerald-500 space-y-4 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-emerald-600 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl shadow-sm">
+            已確認住宿 (08/26 - 08/29)
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md">Day 2-4 連住 3 晚免換宿</span>
+              <span class="text-xs text-emerald-600 font-bold flex items-center"><i data-lucide="check-circle" class="w-3.5 h-3.5 mr-1"></i> UZA Kunjun</span>
+            </div>
+            <h4 class="text-lg font-bold text-slate-900 mb-1">
+              <a href="https://www.google.com/maps/search/UZA+Kunjun+Okinawa" target="_blank" class="hover:underline flex items-center text-emerald-950">
+                UZA Kunjun（宇座 KunJun 包棟別墅） <i data-lucide="external-link" class="w-4 h-4 ml-1.5"></i>
+              </a>
+            </h4>
+            <p class="text-xs text-slate-500 mb-3">讀谷/恩納交界宇座海濱 ‧ 絕美海景包棟</p>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              位在殘波岬與宇座海岸附近的頂級度假別墅。空間寬敞、採光極佳，非常適合 7大2小 家族聚會。
+            </p>
+
+            <div class="border-t border-slate-100 pt-3 space-y-2">
+              <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">周邊機能重點</div>
+              <div class="text-xs text-slate-700 flex justify-between items-center">
+                <span>景點：<a href="https://www.google.com/maps/search/殘波岬燈塔" target="_blank" class="map-link">殘波岬燈塔</a> / <a href="https://www.google.com/maps/search/宇座海灘" target="_blank" class="map-link">宇座海灘</a></span>
+                <span class="text-slate-400">車程 3 分鐘</span>
+              </div>
+              <div class="text-xs text-slate-700 flex justify-between items-center">
+                <span>體驗：<a href="https://www.google.com/maps/search/沖繩+挖珍珠體驗" target="_blank" class="map-link">Akoya 挖珍珠體驗工房</a></span>
+                <span class="text-slate-400">車程 5 分鐘</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="https://www.google.com/maps/search/UZA+Kunjun+Okinawa" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-medium transition shadow-sm">
+              地圖與周邊導航連結 <i data-lucide="map-pin" class="w-3.5 h-3.5 ml-1.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 三、 5天4夜 每日詳細行程規劃 -->
+    <section id="itinerary" class="space-y-6">
+      <div class="flex items-center space-x-2">
+        <div class="p-2 bg-amber-100 text-amber-600 rounded-lg">
+          <i data-lucide="map-pin" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900">三、 5天4夜 每日詳細行程規劃（地點皆附導航）</h3>
+      </div>
+
+      <!-- Day Cards Container -->
+      <div class="space-y-6">
+
+        <!-- Day 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Day 1 ‧ 08/25 (週二)</span>
+              <h4 class="text-lg font-bold">抵達沖繩 ➔ 西町 Check-in ➔ 琉球御膳 ➔ HUU's Coffee/國際通雙紫芋甜點</h4>
+            </div>
+            <span class="bg-sky-600 text-white text-xs px-3 py-1 rounded-full"><i data-lucide="home" class="w-3.5 h-3.5 inline mr-1"></i> 那霸西町包棟</span>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <div class="relative pl-6 border-l-2 border-sky-500 space-y-2">
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-sky-500 border-2 border-white"></div>
+              <div class="text-xs text-sky-600 font-bold">18:00 - 19:15</div>
+              <h5 class="font-bold text-slate-800">那霸機場入境與接駁 (Potama 飯糰備案)</h5>
+              <p class="text-xs sm:text-sm text-slate-600">華航 CI312 抵達 <a href="https://www.google.com/maps/search/那霸機場" target="_blank" class="map-link">OKA 機場</a>，入境可至機場 1 樓買 <b><a href="https://www.google.com/maps/search/Potama+那霸機場" target="_blank" class="map-link">Potama 豬肉蛋飯糰</a></b> 墊胃，搭乘計程車/電車直達西町包棟。</p>
+            </div>
+
+            <div class="relative pl-6 border-l-2 border-slate-200 space-y-2">
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-300 border-2 border-white"></div>
+              <div class="text-xs text-slate-500 font-bold">19:30 - 20:00</div>
+              <h5 class="font-bold text-slate-800">那霸西町民宿辦理入住</h5>
+              <p class="text-xs sm:text-sm text-slate-600">卸下行李、稍作休息，享受獨棟寬敞空間。</p>
+            </div>
+
+            <!-- T1 質感晚餐：琉球御膳 いつかや -->
+            <div class="relative pl-6 border-l-2 border-amber-500 space-y-2 bg-amber-50/80 p-3.5 rounded-r-xl border-r border-y border-amber-200">
+              <div class="absolute -left-[9px] top-3 w-4 h-4 rounded-full bg-amber-500 border-2 border-white"></div>
+              <div class="text-xs text-amber-800 font-bold">20:00 - 21:15 (T1 質感正餐首選)</div>
+              <h5 class="font-bold text-slate-900 text-sm flex items-center">
+                <i data-lucide="utensils" class="w-4 h-4 text-amber-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/琉球おばんざい+いつかや" target="_blank" class="hover:underline text-amber-900 flex items-center">
+                  琉球おばんざい いつかや (琉球御膳) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <b>【質感正餐】：</b>網友激推名店！道地精緻的沖繩御膳小菜（Obanzai），口味豐富清爽、環境舒適，對長輩與小朋友極度友善！
+              </p>
+            </div>
+
+            <div class="relative pl-6 border-l-2 border-purple-500 space-y-2 bg-purple-50/60 p-3.5 rounded-r-xl border-r border-y border-purple-200">
+              <div class="absolute -left-[9px] top-3 w-4 h-4 rounded-full bg-purple-500 border-2 border-white"></div>
+              <div class="text-xs text-purple-700 font-bold">21:30+ (T0 HUU's Coffee & 雙紫芋)</div>
+              <h5 class="font-bold text-slate-900 text-sm flex items-center">
+                <i data-lucide="coffee" class="w-4 h-4 text-purple-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/HUUs+coffee+Okinawa" target="_blank" class="hover:underline text-purple-900 flex items-center">
+                  HUU's coffee (阿古豬排三明治/抹茶) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+                &nbsp;&&nbsp;<a href="https://www.google.com/maps/search/Calbee+Plus+國際通" target="_blank" class="map-link">Calbee+ 現炸紅芋條</a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                漫步<a href="https://www.google.com/maps/search/國際通" target="_blank" class="map-link">國際通</a>！造訪 <b>T0 的 HUU's coffee</b>，再至 <b>Calbee Plus</b> 買熱騰騰現點現炸【紅芋薯條】與<a href="https://www.google.com/maps/search/御菓子御殿+國際通" target="_blank" class="map-link">御菓子御殿</a>現烤紫薯餅！夜逛 24H <a href="https://www.google.com/maps/search/唐吉訶德+國際通" target="_blank" class="map-link">唐吉訶德國際通店</a>！
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="bg-white rounded-2xl border-2 border-indigo-500 overflow-hidden shadow-md">
+          <div class="bg-gradient-to-r from-indigo-600 to-sky-600 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded text-white">Day 2 ‧ 08/26 (週三)</span>
+              <span class="bg-amber-400 text-amber-950 font-black text-[10px] px-2 py-0.5 rounded-full shadow-sm">T0 排隊名店「沖繩とんかつ小やじ」重頭戲</span>
+              <h4 class="text-lg font-bold mt-1">波上宮參拜 ➔ T0 炸豬排小やじ ➔ 16:00取車 ➔ 大型超市載貨 ➔ 燒肉宴</h4>
+            </div>
+            <span class="bg-emerald-800 text-emerald-200 text-xs px-3 py-1 rounded-full border border-emerald-700"><i data-lucide="home" class="w-3.5 h-3.5 inline mr-1"></i> UZA Kunjun (第1晚)</span>
+          </div>
+
+          <div class="p-6 space-y-6 bg-indigo-50/10">
+            <!-- 波上宮 -->
+            <div class="relative pl-6 border-l-2 border-indigo-500 space-y-2">
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-indigo-500 border-2 border-white"></div>
+              <div class="text-xs text-indigo-700 font-bold">09:30 - 11:30 (取車前景點)</div>
+              <h5 class="font-bold text-slate-800">
+                <a href="https://www.google.com/maps/search/波上宮" target="_blank" class="hover:underline flex items-center text-slate-900">
+                  波上宮 (Naminoue Shrine) & 波之上海灘 <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-600">就在西町民宿旁邊！參拜懸崖上的琉球八社之首，求開運御守，並至<a href="https://www.google.com/maps/search/波之上海灘" target="_blank" class="map-link">波之上海灘</a>踏浪散步。</p>
+            </div>
+
+            <!-- T0 重頭戲午餐：沖繩とんかつ小やじ -->
+            <div class="relative pl-6 border-l-2 border-amber-500 space-y-2 bg-amber-50/90 p-4 rounded-r-xl border-r border-y border-amber-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-amber-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-amber-500 text-white font-bold px-2 py-0.5 rounded">T0 天花板午餐</span>
+                <span class="text-xs text-amber-800 font-bold">12:00 - 15:30 (牧志市場巷內)</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="utensils" class="w-4 h-4 text-amber-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/沖繩とんかつ小やじ" target="_blank" class="hover:underline text-amber-900 flex items-center">
+                  沖繩とんかつ小やじ (小場次炸豬排) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <b>【T0 頂級必吃】：</b>那霸評價最高的極上炸豬排店！選用嚴選沖繩阿古豬/鳳梨豬，肉質極致鮮嫩爆汁，特製酥脆金黃外皮配上香甜白米飯！
+              </p>
+            </div>
+
+            <!-- 取車重點 -->
+            <div class="relative pl-6 border-l-2 border-sky-500 space-y-2 bg-sky-50/80 p-4 rounded-r-xl border-r border-y border-sky-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-sky-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-sky-600 text-white font-bold px-2 py-0.5 rounded">16:00 準時取車</span>
+                <span class="text-xs text-sky-800 font-bold">carrental.jpn.com 合作營業所</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="car" class="w-4 h-4 text-sky-600 mr-1.5"></i> 辦理 2 台自駕車取車手續 (16:00)
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                按預訂時間辦理檢車、安裝安全座椅與設定中文導航。有了 2 台休旅車後廂，接下來即可輕鬆前往大型超市載貨！
+              </p>
+            </div>
+
+            <!-- 大型超市採買載貨 -->
+            <div class="relative pl-6 border-l-2 border-emerald-500 space-y-2 bg-emerald-50/90 p-4 rounded-r-xl border-r border-y border-emerald-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-emerald-600 text-white font-bold px-2 py-0.5 rounded">有了車子大爆買</span>
+                <span class="text-xs text-emerald-800 font-bold">17:15 - 18:15 (順路採買)</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/San-A+大灣+City" target="_blank" class="hover:underline text-emerald-950 flex items-center">
+                  San-A 大灣 City 超市 (或 AEON 具志川店) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <b>【Villa 連住 3 晚補給載貨】：</b>開車前往讀谷村 UZA Kunjun 途中順路補給！採買水、大鮮奶、水果與宵夜零食！
+              </p>
+            </div>
+
+            <!-- 燒肉大餐 -->
+            <div class="relative pl-6 border-l-2 border-rose-500 space-y-2 bg-rose-50/80 p-4 rounded-r-xl border-r border-y border-rose-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-rose-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-rose-600 text-white font-bold px-2 py-0.5 rounded">燒肉大餐重頭戲</span>
+                <span class="text-xs text-rose-800 font-bold">18:45 - 20:45</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="flame" class="w-4 h-4 text-rose-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/石垣牛燒肉+康八" target="_blank" class="hover:underline text-rose-900 flex items-center">
+                  石垣牛燒肉 康八 (或 琉球的牛) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                頂級黑毛和牛入口即化，配上沖繩阿古豬五花，為家族自駕第一天劃下完美句點！
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="bg-white rounded-2xl border-2 border-sky-500 overflow-hidden shadow-md">
+          <div class="bg-gradient-to-r from-sky-600 to-teal-600 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded text-white">Day 3 ‧ 08/27 (週四)</span>
+              <span class="bg-amber-400 text-amber-950 font-black text-[10px] px-2 py-0.5 rounded-full shadow-sm">水族館 4h + 蝦蝦飯 + T1 Ocean Boo! 火鍋</span>
+              <h4 class="text-lg font-bold mt-1">美麗海水族館 (4小時) ➔ 古宇利蝦蝦飯 (14:15 錯峰) ➔ Ocean Boo! 火鍋</h4>
+            </div>
+            <span class="bg-emerald-800 text-emerald-200 text-xs px-3 py-1 rounded-full border border-emerald-700"><i data-lucide="home" class="w-3.5 h-3.5 inline mr-1"></i> UZA Kunjun (第2晚)</span>
+          </div>
+
+          <div class="p-6 space-y-6 bg-sky-50/10">
+            <!-- 美麗海水族館（拉長至 4 小時） -->
+            <div class="relative pl-6 border-l-2 border-sky-500 space-y-2">
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-sky-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-sky-600 text-white font-bold px-2 py-0.5 rounded">深度遊覽 4 小時</span>
+                <span class="text-xs text-sky-800 font-bold">09:30 - 13:30 (車程 08:30 出發)</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base">
+                <a href="https://www.google.com/maps/search/沖繩美麗海水族館" target="_blank" class="hover:underline text-slate-900 flex items-center">
+                  沖繩美麗海水族館 (Okinawa Churaumi Aquarium) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                完整 4 小時漫遊！觀賞巨大鯨鯊黑潮之海餵食秀、戶外劇場海豚秀，並至海龜館與海牛館免費參觀。
+              </p>
+            </div>
+
+            <!-- 車程管制標示 -->
+            <div class="pl-6 text-xs text-slate-500 font-mono flex items-center">
+              <i data-lucide="arrow-right-left" class="w-3.5 h-3.5 mr-1 text-sky-600"></i> 車程管制 40-45 分鐘（沿國道 505 號經屋我地島、跨越<a href="https://www.google.com/maps/search/古宇利大橋" target="_blank" class="map-link">古宇利大橋</a>）
+            </div>
+
+            <!-- 古宇利蝦蝦飯 創始店 (錯峰管制必吃) -->
+            <div class="relative pl-6 border-l-2 border-amber-500 space-y-2 bg-amber-50/90 p-4 rounded-r-xl border-r border-y border-amber-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-amber-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-amber-500 text-white font-bold px-2 py-0.5 rounded">15:00 L.O. 絕對對核管制</span>
+                <span class="text-xs text-amber-800 font-bold">14:15 - 15:30 (15:00最後點餐)</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="utensils" class="w-4 h-4 text-amber-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/KOURI+SHRIMP+古宇利蝦蝦飯" target="_blank" class="hover:underline text-amber-900 flex items-center">
+                  古宇利蝦蝦飯（KOURI SHRIMP）創始旗艦店 <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                14:15 抵達剛好在 L.O. 前 45 分鐘！必點蒜味奶油蝦飯（No.2）與蝦牛雙拼。
+              </p>
+            </div>
+
+            <div class="relative pl-6 border-l-2 border-slate-200 space-y-2">
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-300 border-2 border-white"></div>
+              <div class="text-xs text-slate-500 font-bold">15:30 - 17:00</div>
+              <h5 class="font-bold text-slate-800">
+                <a href="https://www.google.com/maps/search/古宇利島心形岩" target="_blank" class="map-link">古宇利島心形岩</a>與沙灘散策
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-600">享用完蝦蝦飯後，至心形岩 (Heart Rock) 與古宇利海灘踩踩海水、打卡拍照，傍晚悠閒車程返回中部。</p>
+            </div>
+
+            <!-- T1 激推火鍋：Ocean Boo! 阿古豬涮涮鍋 -->
+            <div class="relative pl-6 border-l-2 border-rose-500 space-y-2 bg-rose-50/90 p-4 rounded-r-xl border-r border-y border-rose-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-rose-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-rose-600 text-white font-bold px-2 py-0.5 rounded">T1 激推火鍋大餐</span>
+                <span class="text-xs text-rose-800 font-bold">18:30 - 20:30 (讀谷店/恩納店)</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="soup" class="w-4 h-4 text-rose-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/Ocean+Boo+阿古豬涮涮鍋" target="_blank" class="hover:underline text-rose-900 flex items-center">
+                  Ocean Boo! 阿古豬涮涮鍋 (Agu Pork Shabu-Shabu) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                網友 T1 評價極高名店！特選 100% 沖繩純種阿古豬，搭配柴魚高湯與大量高麗菜、蔥花，甘甜彈牙完全不油膩！
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="bg-white rounded-2xl border-2 border-teal-500 overflow-hidden shadow-md">
+          <div class="bg-gradient-to-r from-teal-600 to-sky-600 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded text-white">Day 4 ‧ 08/28 (週五)</span>
+              <span class="bg-amber-400 text-amber-950 font-black text-[10px] px-2 py-0.5 rounded-full shadow-sm">血拼與打包完美流線</span>
+            </div>
+            <h4 class="text-lg font-bold mt-1">萬座毛/殘波岬 ➔ 泡瀨龍蝦 ➔ PARCO CITY(Uniqlo) ➔ 美國村 ➔ MEGA唐吉訶德</h4>
+          </div>
+
+          <div class="p-6 space-y-6 bg-teal-50/10">
+            <div class="relative pl-6 border-l-2 border-sky-500 space-y-2">
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-sky-500 border-2 border-white"></div>
+              <div class="text-xs text-sky-700 font-bold">09:00 - 11:30</div>
+              <h5 class="font-bold text-slate-800">
+                <a href="https://www.google.com/maps/search/萬座毛" target="_blank" class="map-link">萬座毛</a> & <a href="https://www.google.com/maps/search/殘波岬燈塔" target="_blank" class="map-link">殘波岬絕壁散策</a> ➔ <a href="https://www.google.com/maps/search/沖繩+挖珍珠體驗" target="_blank" class="map-link">Akoya 挖珍珠 DIY</a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-600">步道平緩賞象鼻岩與白色燈塔。順路體驗開貝挖珍珠，製作專屬飾品禮物！</p>
+            </div>
+
+            <!-- 泡瀨漁港 -->
+            <div class="relative pl-6 border-l-2 border-amber-500 space-y-2 bg-amber-50/80 p-4 rounded-r-xl border-r border-y border-amber-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-amber-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-amber-500 text-white font-bold px-2 py-0.5 rounded">午餐重頭戲</span>
+                <span class="text-xs text-amber-800 font-bold">12:30 - 14:00</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="utensils" class="w-4 h-4 text-amber-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/泡瀨漁港+Payao" target="_blank" class="hover:underline text-amber-900 flex items-center">
+                  泡瀨漁港（Payao 直賣店） <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                享用招牌【海膽醬焗烤伊勢龍蝦定食】與熱騰騰鮮魚汁！空間大、好停車。
+              </p>
+            </div>
+
+            <!-- PARCO CITY -->
+            <div class="relative pl-6 border-l-2 border-teal-500 space-y-2 bg-teal-50/90 p-4 rounded-r-xl border-r border-y border-teal-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-teal-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-teal-600 text-white font-bold px-2 py-0.5 rounded">服飾血拼時機</span>
+                <span class="text-xs text-teal-800 font-bold">14:30 - 17:00</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="shopping-bag" class="w-4 h-4 text-teal-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/SAN-A+浦添西海岸+PARCO+CITY" target="_blank" class="hover:underline text-teal-950 flex items-center">
+                  SAN-A 浦添西海岸 PARCO CITY（Uniqlo 旗艦店） <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                在全沖繩最大的 <b>Uniqlo 旗艦大店</b>買齊家族服飾與退稅品！
+              </p>
+            </div>
+
+            <!-- 美國村 Taco Rice -->
+            <div class="relative pl-6 border-l-2 border-orange-500 space-y-2 bg-orange-50/80 p-4 rounded-r-xl border-r border-y border-orange-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-orange-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-orange-600 text-white font-bold px-2 py-0.5 rounded">晚餐重頭戲</span>
+                <span class="text-xs text-orange-800 font-bold">17:30 - 19:30</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="utensils-crossed" class="w-4 h-4 text-orange-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/Taco+Rice+Cafe+Kijimuna+美國村" target="_blank" class="hover:underline text-orange-950 flex items-center">
+                  Taco Rice Cafe Kijimuna (美國村店) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                漫步<a href="https://www.google.com/maps/search/美國村" target="_blank" class="map-link">美國村</a>，享用超人氣「歐姆蛋塔可飯 (Omu-Taco)」！
+              </p>
+            </div>
+
+            <!-- MEGA 唐吉訶德 宜野灣店 -->
+            <div class="relative pl-6 border-l-2 border-indigo-500 space-y-2 bg-indigo-50/90 p-4 rounded-r-xl border-r border-y border-indigo-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-indigo-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-indigo-600 text-white font-bold px-2 py-0.5 rounded">藥妝零食大補給</span>
+                <span class="text-xs text-indigo-800 font-bold">19:45 - 21:15</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="shopping-cart" class="w-4 h-4 text-indigo-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/MEGA+唐吉訶德+宜野灣店" target="_blank" class="hover:underline text-indigo-950 flex items-center">
+                  MEGA 唐吉訶德 (宜野灣店) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                大型專屬免費停車場！買齊藥妝、美妝與零食伴手禮，載回 Villa 打包！
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 5 (優雅退房 ➔ T0 Egg me time 蛋包飯 ➔ 瀨長島子寶岩 ➔ 國際通 ➔ 17:00 還車) -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Day 5 ‧ 08/29 (週六)</span>
+              <h4 class="text-lg font-bold">退房 ➔ T0 Egg me time蛋包飯 ➔ 瀨長島子寶岩 ➔ 17:00還車返台</h4>
+            </div>
+            <span class="bg-slate-800 text-slate-300 text-xs px-3 py-1 rounded-full border border-slate-700"><i data-lucide="plane-takeoff" class="w-3.5 h-3.5 inline mr-1"></i> CI313 19:00 起飛</span>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <!-- T0 重頭戲午餐：Egg me time 蛋包飯 -->
+            <div class="relative pl-6 border-l-2 border-amber-500 space-y-2 bg-amber-50/90 p-4 rounded-r-xl border-r border-y border-amber-200">
+              <div class="absolute -left-[9px] top-4 w-4 h-4 rounded-full bg-amber-500 border-2 border-white"></div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-amber-500 text-white font-bold px-2 py-0.5 rounded">T0 神級午餐</span>
+                <span class="text-xs text-amber-800 font-bold">11:30 - 13:00 (豐見城/機場順路)</span>
+              </div>
+              <h5 class="font-bold text-slate-900 text-base flex items-center">
+                <i data-lucide="utensils" class="w-4 h-4 text-amber-600 mr-1.5"></i>
+                <a href="https://www.google.com/maps/search/Egg+me+time" target="_blank" class="hover:underline text-amber-900 flex items-center">
+                  Egg me time (神級歐姆蛋包飯) <i data-lucide="external-link" class="w-3.5 h-3.5 ml-1"></i>
+                </a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <b>【T0 離境前重頭戲】：</b>劃開瞬間流出濃郁起司與滑嫩蛋液的夢幻蛋包飯！淋上特製牛肉牛肉醬汁，香氣撲鼻，小朋友與大人皆會尖叫的好滋味！
+              </p>
+            </div>
+
+            <div class="relative pl-6 border-l-2 border-sky-500 space-y-2">
+              <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-sky-500 border-2 border-white"></div>
+              <div class="text-xs text-sky-600 font-bold">13:15 - 15:30</div>
+              <h5 class="font-bold text-slate-800">
+                <a href="https://www.google.com/maps/search/瀨長島+Umikaji+Terrace" target="_blank" class="map-link">瀨長島 Umikaji Terrace</a> & <a href="https://www.google.com/maps/search/瀨長島+子寶岩" target="_blank" class="map-link">【子寶岩】參觀</a>
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-600">至瀨長島看飛機起降並至古老聖地【子寶岩】投石祈福。</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 四、 頂級美食資料庫與全餐廳導航超連結筆記總庫 (100% 完整收錄導航) -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 space-y-6 border border-slate-200 shadow-sm">
+      <div class="flex items-center space-x-2">
+        <div class="p-2 bg-rose-100 text-rose-600 rounded-lg">
+          <i data-lucide="map-pin" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900">四、 頂級美食資料庫與全餐廳 Google Maps 導航筆記總庫</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <!-- T0 清單導航區 -->
+        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200 space-y-2">
+          <div class="font-bold text-amber-950 flex items-center justify-between">
+            <span class="flex items-center"><i data-lucide="crown" class="w-4 h-4 text-amber-600 mr-1.5"></i> T0 優先美食庫 (點擊導航)</span>
+            <span class="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-bold">T0 清單</span>
+          </div>
+          <ul class="space-y-1.5 text-slate-700 font-medium">
+            <li>
+              <a href="https://www.google.com/maps/search/沖繩とんかつ小やじ" target="_blank" class="hover:underline text-amber-800 flex items-center">
+                • 沖繩とんかつ小やじ (極上炸豬排) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/Egg+me+time" target="_blank" class="hover:underline text-amber-800 flex items-center">
+                • Egg me time (神級歐姆蛋包飯) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/HUUs+coffee+Okinawa" target="_blank" class="hover:underline text-amber-800 flex items-center">
+                • HUU's coffee (阿古豬排三明治) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/なかむら屋+沖繩" target="_blank" class="hover:underline text-amber-800 flex items-center">
+                • なかむら屋 (傳奇沖繩麵) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/拉麵天國+沖繩" target="_blank" class="hover:underline text-amber-800 flex items-center">
+                • 拉麵天國 (在地平價拉麵) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- T1 清單導航區 -->
+        <div class="bg-teal-50/60 p-4 rounded-2xl border border-teal-200 space-y-2">
+          <div class="font-bold text-teal-950 flex items-center justify-between">
+            <span class="flex items-center"><i data-lucide="award" class="w-4 h-4 text-teal-600 mr-1.5"></i> T1 激推美食庫 (點擊導航)</span>
+            <span class="text-[10px] bg-teal-200 text-teal-900 px-1.5 py-0.5 rounded font-bold">T1 清單</span>
+          </div>
+          <ul class="space-y-1.5 text-slate-700 font-medium">
+            <li>
+              <a href="https://www.google.com/maps/search/琉球おばんざい+いつかや" target="_blank" class="hover:underline text-teal-800 flex items-center">
+                • 琉球おばんざい いつかや (琉球御膳) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/Ocean+Boo+阿古豬涮涮鍋" target="_blank" class="hover:underline text-teal-800 flex items-center">
+                • Ocean Boo! (阿古豬涮涮鍋) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/雞湯蕎麥麵屋+石工夫" target="_blank" class="hover:underline text-teal-800 flex items-center">
+                • 石工夫 (金黃雞湯麵) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/輕食喫茶URAHIM" target="_blank" class="hover:underline text-teal-800 flex items-center">
+                • 輕食喫茶 URAHIM (沖繩飯糰) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/Bensons+美國村" target="_blank" class="hover:underline text-teal-800 flex items-center">
+                • Benson's (美國村美式熱狗堡) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/MAIKAI+Okinawa" target="_blank" class="hover:underline text-teal-800 flex items-center">
+                • MAIKAI (巴西莓果碗 Acai Bowl) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 特色牛排/燒肉與特色名店導航區 -->
+        <div class="bg-rose-50/60 p-4 rounded-2xl border border-rose-200 space-y-2">
+          <div class="font-bold text-rose-950 flex items-center justify-between">
+            <span class="flex items-center"><i data-lucide="flame" class="w-4 h-4 text-rose-600 mr-1.5"></i> 牛排/燒肉/特色庫 (點擊導航)</span>
+            <span class="text-[10px] bg-rose-200 text-rose-900 px-1.5 py-0.5 rounded font-bold">備案口袋</span>
+          </div>
+          <ul class="space-y-1.5 text-slate-700 font-medium">
+            <li>
+              <a href="https://www.google.com/maps/search/傑克牛排館+Jack's+Steak+House" target="_blank" class="hover:underline text-rose-800 flex items-center">
+                • 傑克牛排館 (Jack's Steak House) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/焼肉+LION+松山店" target="_blank" class="hover:underline text-rose-800 flex items-center">
+                • Yakiniku LION 松山店 (頂級夜燒肉) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/Gators+Bar+Grill+Okinawa" target="_blank" class="hover:underline text-rose-800 flex items-center">
+                • Gator's Bar & Grill (嘉手納美軍酒吧) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/Potama+沖繩" target="_blank" class="hover:underline text-rose-800 flex items-center">
+                • Potama (沖繩豬肉蛋飯糰) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/MK+CAFE+瀨長島" target="_blank" class="hover:underline text-rose-800 flex items-center">
+                • MK CAFE (瀨長島沖繩苦瓜鯖魚堡) <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 景點與備案 100% 導航地圖庫 (全新新增) -->
+    <section class="bg-white rounded-2xl p-6 sm:p-8 space-y-6 border border-slate-200 shadow-sm">
+      <div class="flex items-center space-x-2">
+        <div class="p-2 bg-sky-100 text-sky-600 rounded-lg">
+          <i data-lucide="map" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900">五、 全行程景點與備案 Google Maps 地圖導航總庫</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="bg-sky-50/60 p-4 rounded-2xl border border-sky-200 space-y-1.5">
+          <div class="font-bold text-sky-950 flex items-center mb-1">🏛️ 南部/市區景點導航</div>
+          <p><a href="https://www.google.com/maps/search/波上宮" target="_blank" class="map-link">• 波上宮 & 波之上海灘</a></p>
+          <p><a href="https://www.google.com/maps/search/第一牧志公設市場" target="_blank" class="map-link">• 第一牧志公設市場</a></p>
+          <p><a href="https://www.google.com/maps/search/首里城公園" target="_blank" class="map-link">• 首里城公園</a></p>
+          <p><a href="https://www.google.com/maps/search/瀨長島+Umikaji+Terrace" target="_blank" class="map-link">• 瀨長島 Umikaji Terrace</a></p>
+          <p><a href="https://www.google.com/maps/search/瀨長島+子寶岩" target="_blank" class="map-link">• 瀨長島【子寶岩】參觀點</a></p>
+        </div>
+
+        <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200 space-y-1.5">
+          <div class="font-bold text-emerald-950 flex items-center mb-1">🌊 北部/中部景點導航</div>
+          <p><a href="https://www.google.com/maps/search/沖繩美麗海水族館" target="_blank" class="map-link">• 沖繩美麗海水族館</a></p>
+          <p><a href="https://www.google.com/maps/search/古宇利大橋" target="_blank" class="map-link">• 古宇利大橋 & 心形岩</a></p>
+          <p><a href="https://www.google.com/maps/search/萬座毛" target="_blank" class="map-link">• 萬座毛 (Manzamo)</a></p>
+          <p><a href="https://www.google.com/maps/search/殘波岬燈塔" target="_blank" class="map-link">• 殘波岬燈塔與絕壁海岸</a></p>
+          <p><a href="https://www.google.com/maps/search/美國村+American+Village" target="_blank" class="map-link">• 美國村 (American Village)</a></p>
+        </div>
+
+        <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-200 space-y-1.5">
+          <div class="font-bold text-purple-950 flex items-center mb-1">🛍️ 購物/備案景點導航</div>
+          <p><a href="https://www.google.com/maps/search/SAN-A+浦添西海岸+PARCO+CITY" target="_blank" class="map-link">• SAN-A PARCO CITY (Uniqlo)</a></p>
+          <p><a href="https://www.google.com/maps/search/MEGA+唐吉訶德+宜野灣店" target="_blank" class="map-link">• MEGA 唐吉訶德 (宜野灣店)</a></p>
+          <p><a href="https://www.google.com/maps/search/Junglia+Okinawa" target="_blank" class="map-link">• JUNGLIA 沖繩主題樂園</a></p>
+          <p><a href="https://www.google.com/maps/search/部瀨名海中公園" target="_blank" class="map-link">• 部瀨名海中公園 (玻璃船)</a></p>
+          <p><a href="https://www.google.com/maps/search/名護鳳梨園" target="_blank" class="map-link">• 名護鳳梨園</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 六、 家族自駕注意事項 -->
+    <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 space-y-4 shadow-lg">
+      <div class="flex items-center space-x-2">
+        <div class="p-2 bg-amber-500/20 text-amber-400 rounded-lg">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-xl font-bold">六、 家族自駕與注意事項</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm pt-2">
+        <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-2">
+          <div class="font-bold text-sky-400 flex items-center"><i data-lucide="shield" class="w-4 h-4 mr-1.5"></i> 右駕安全須知</div>
+          <p class="text-slate-300 leading-relaxed">2 台車駕駛請在出發前熟悉右駕特性（方向燈與雨刷位置相反）。保持跟車距離，轉彎落實「左小轉、右大轉」。</p>
+        </div>
+
+        <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-2">
+          <div class="font-bold text-emerald-400 flex items-center"><i data-lucide="volume-2" class="w-4 h-4 mr-1.5"></i> 包棟生活公約</div>
+          <p class="text-slate-300 leading-relaxed">日本包棟民宿住宅區晚上 21:00 後請降低音量。全室嚴禁吸菸，並請依規定區分一般垃圾與瓶罐回收。</p>
+        </div>
+
+        <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-2">
+          <div class="font-bold text-amber-400 flex items-center"><i data-lucide="ticket" class="w-4 h-4 mr-1.5"></i> 景點與餐廳預約</div>
+          <p class="text-slate-300 leading-relaxed">美麗海水族館門票可預先於超商購買優惠票；石垣牛燒肉與琉球的牛強烈建議提前 2 週於線上完成預約。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾標示 -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-12 no-print">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>沖繩 5 天 4 夜家族自駕包棟深度攻略 ‧ v2.9 版</p>
+      <p class="mt-1 text-slate-400">專為 7 大 2 小家族成員打造之高階行程企劃書</p>
+    </div>
+  </footer>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
+
